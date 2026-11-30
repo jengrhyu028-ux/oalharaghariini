@@ -1,0 +1,259 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Olahraga Harian</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: satu kolom ala ponsel; lintasan lari sebagai ringkasan, daftar olahraga, menu bawah */
+:root{--bg:#eef2f8;--card:#fff;--ink:#101b33;--mute:#56617a;--line:#d8dfec;--blue:#1d4ed8;--on-blue:#fff;--soft:#e3eafc;--done:#0f7a4f;--done-soft:#dcf3e8;
+--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1222;--card:#151d31;--ink:#eef2fb;--mute:#9ea9c2;--line:#2a3550;--blue:#7aa2ff;--on-blue:#08112a;--soft:#1f2b4d;--done:#52d6a0;--done-soft:#143a2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1222;--card:#151d31;--ink:#eef2fb;--mute:#9ea9c2;--line:#2a3550;--blue:#7aa2ff;--on-blue:#08112a;--soft:#1f2b4d;--done:#52d6a0;--done-soft:#143a2e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:520px;margin:0 auto;padding-block:16px 100px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
+h1{font-size:2rem}h2{font-size:1.4rem;margin:22px 0 10px}h3{font-size:1.25rem}
+p{margin:0}.mute{color:var(--mute);font-size:.9rem}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:6px 14px;font-weight:600}
+button.primary{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 10px;width:100%;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.card.done{border-color:var(--done)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between;flex-wrap:nowrap}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.track{display:block;width:100%;height:auto;margin-top:8px}
+.track path{fill:none;stroke-linecap:round}
+.track text{fill:var(--ink);font-family:var(--display);font-weight:700;text-anchor:middle}
+.track text.sub{fill:var(--mute);font-family:var(--body);font-weight:500}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.done .bar i{background:var(--done)}
+.num{font-family:var(--display);font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.badge{background:var(--done-soft);color:var(--done);border-radius:99px;padding:2px 10px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.clock{font-family:var(--display);font-size:3rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;color:var(--blue);font-weight:600;margin-top:8px;min-height:32px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;align-items:end}
+.col{height:110px;background:var(--soft);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
+.col i{display:block;width:100%;background:var(--blue)}.col i.full{background:var(--done)}
+.week small{display:block;color:var(--mute)}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:5}
+nav button{flex:1;max-width:170px;border-color:transparent}
+nav button[aria-current="page"]{background:var(--soft);color:var(--blue)}
+.field{display:block;margin-top:10px;font-weight:600;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+  <header class="row" style="gap:12px;flex-wrap:nowrap"><svg width="56" height="56" viewBox="0 0 512 512" aria-hidden="true" style="flex:none"><rect width="512" height="512" rx="116" fill="#1d4ed8"/><path d="M196 146H316A110 110 0 0 1 316 366H196A110 110 0 0 1 196 146Z" fill="none" stroke="#5379e2" stroke-width="42"/><path d="M196 146H316A110 110 0 0 1 316 366H196A110 110 0 0 1 86 256" fill="none" stroke="#c8f169" stroke-width="42" stroke-linecap="round"/><path d="M195 258L237 300L320 214" fill="none" stroke="#fff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="grow"><h1>Olahraga Harian</h1><p class="mute" id="date"></p></div></header>
+  <main id="main"></main>
+  <p class="mute" id="sync" style="margin-top:14px">Tersimpan di perangkat ini.</p>
+</div>
+<nav aria-label="Menu">
+  <button data-tab="today">Hari Ini</button>
+  <button data-tab="sports">Olahraga &amp; Target</button>
+  <button data-tab="history">Riwayat</button>
+</nav>
+<script>
+const S=(id,name,unit,target,step,on,tip)=>({id,name,unit,target,step,on,tip});
+const BASE=[
+S('lari','Lari','km',2,0.5,true,'Pemanasan 5 menit dengan jalan cepat. Lari santai sampai masih bisa mengobrol.'),
+S('jalan','Jalan kaki','langkah',5000,500,true,'Cocok untuk semua usia. Jalan tegak dan ayunkan lengan.'),
+S('sepeda','Bersepeda','km',5,1,false,'Pakai helm. Atur sadel agar lutut sedikit menekuk saat pedal di bawah.'),
+S('renang','Renang','meter',200,25,false,'Berenang di kolam yang ada pengawasnya. Mulai dengan gaya yang paling nyaman.'),
+S('pushup','Push up','kali',15,5,true,'Badan lurus dari kepala ke tumit. Kalau berat, tumpukan lutut ke lantai.'),
+S('situp','Sit up','kali',15,5,false,'Tekuk lutut dan angkat badan dengan otot perut, jangan menarik leher.'),
+S('squat','Squat','kali',20,5,false,'Dorong pinggul ke belakang, punggung tegak, lutut searah jari kaki.'),
+S('plank','Plank','detik',60,10,false,'Tahan badan lurus dan tetap bernapas. Boleh dibagi beberapa kali.'),
+S('tali','Lompat tali','kali',100,25,false,'Lompat rendah dan mendarat di ujung kaki.'),
+S('senam','Senam','menit',15,5,false,'Ikuti gerakan sesuai kemampuan, akhiri dengan pendinginan.'),
+S('yoga','Yoga & peregangan','menit',10,5,true,'Gerak pelan, tahan 20–30 detik, jangan dipaksa sampai sakit.')];
+const TIMED={detik:1,menit:60};
+const KEY='gerak-harian-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('id-ID',{maximumFractionDigits:2});
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d};
+
+function normalize(o){
+  o=o&&typeof o==='object'?o:{};
+  const saved=Array.isArray(o.sports)?o.sports:[];
+  const sports=BASE.map(b=>({...b,...saved.find(s=>s.id===b.id),tip:b.tip}));
+  saved.filter(s=>s&&s.custom).forEach(s=>sports.push({...s}));
+  return {sports,days:{...(o.days||{})},updatedAt:+o.updatedAt||0};
+}
+let state;
+try{state=normalize(JSON.parse(localStorage.getItem(KEY)))}catch(e){state=normalize()}
+let tab='today',timer=null,confirmDel=null,remote=null,saveT=null,writing=false,dirty=false;
+try{timer=JSON.parse(localStorage.getItem(KEY+'-timer'))}catch(e){}
+
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){$('#sync').textContent='Perangkat ini tidak bisa menyimpan data. Data hilang bila halaman ditutup.'}}
+function save(){
+  const keys=Object.keys(state.days).sort();
+  keys.slice(0,Math.max(0,keys.length-366)).forEach(k=>delete state.days[k]);
+  state.updatedAt=Date.now();keep();push();
+}
+function push(){if(!remote)return;dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,700)}
+async function flush(){
+  if(writing||!dirty)return;writing=true;dirty=false;
+  try{await remote.set(JSON.parse(JSON.stringify(state)));$('#sync').textContent='Tersimpan di akun Anda. Hanya Anda yang bisa melihatnya.'}
+  catch(e){$('#sync').textContent='Belum bisa menyimpan ke akun. Data tetap ada di perangkat ini.'}
+  writing=false;if(dirty)flush();
+}
+async function connect(){
+  try{
+    if(!window.claude?.use)return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const uid=db&&user?await user.id():null;
+    if(!uid)return;
+    const ref=db.doc('data/users/'+uid+'/gerak');
+    let first=true;
+    ref.onSnapshot(snap=>{
+      if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+      remote=ref;
+      const data=snap.exists?snap.data():null;
+      if(data&&data.updatedAt>state.updatedAt){state=normalize(JSON.parse(JSON.stringify(data)));keep();render()}
+      else if(first&&state.updatedAt>(data?data.updatedAt:0))push();
+      if(first&&data)$('#sync').textContent='Tersimpan di akun Anda. Hanya Anda yang bisa melihatnya.';
+      first=false;
+    },()=>{remote=null;$('#sync').textContent='Tersimpan di perangkat ini.'});
+  }catch(e){}
+}
+
+const active=()=>state.sports.filter(s=>s.on);
+const val=(id,k=dkey())=>state.days[k]?.v?.[id]||0;
+function add(id,amount){
+  const s=state.sports.find(x=>x.id===id);if(!s||!isFinite(amount)||!amount)return;
+  const k=dkey(),day=state.days[k]||(state.days[k]={v:{},t:{}});
+  day.v[id]=Math.max(0,Math.round(((day.v[id]||0)+amount)*100)/100);
+  active().forEach(a=>day.t[a.id]=a.target);day.t[id]=s.target;
+  save();render();
+}
+/* Persentase satu hari, memakai target yang berlaku pada hari itu */
+function score(k){
+  const day=state.days[k];if(!day)return {pct:0,done:0,total:0};
+  const ids=Object.keys(day.t||{});let sum=0,done=0;
+  ids.forEach(i=>{const p=Math.min(1,(day.v[i]||0)/day.t[i]);sum+=p;if(p>=1)done++});
+  return {pct:ids.length?sum/ids.length:0,done,total:ids.length};
+}
+function streak(){let n=0,i=score(dkey()).done?0:1;while(score(dkey(ago(i))).done){n++;i++}return n}
+
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const elapsed=()=>timer?Math.floor((Date.now()-timer.start)/1000):0;
+function setTimer(t){timer=t;try{localStorage.setItem(KEY+'-timer',JSON.stringify(t))}catch(e){}render()}
+
+function track(pct,done,total){
+  const d='M100 18H220A62 62 0 0 1 220 142H100A62 62 0 0 1 100 18Z';
+  return `<svg class="track" viewBox="0 0 320 160" role="img" aria-label="Progres hari ini ${Math.round(pct*100)} persen">
+  <path d="${d}" style="stroke:var(--soft);stroke-width:22"/>
+  ${pct>0?`<path d="${d}" pathLength="100" stroke-dasharray="${pct*100} 100" style="stroke:var(${pct>=1?'--done':'--blue'});stroke-width:22"/>`:''}
+  <path d="${d}" style="stroke:var(--card);stroke-width:2;stroke-dasharray:6 6"/>
+  <text x="160" y="88" font-size="46">${Math.round(pct*100)}%</text>
+  <text class="sub" x="160" y="110" font-size="14">${done} dari ${total} target tercapai</text></svg>`;
+}
+function viewToday(){
+  const list=active();
+  if(!list.length)return '<div class="card" style="margin-top:16px"><h3>Belum ada olahraga dipilih</h3><p>Buka menu “Olahraga &amp; Target” lalu pilih olahraga Anda.</p></div>';
+  const ps=list.map(s=>Math.min(1,val(s.id)/s.target));
+  const pct=ps.reduce((a,b)=>a+b,0)/list.length,done=ps.filter(p=>p>=1).length,n=streak();
+  return track(pct,done,list.length)+
+  `<p style="text-align:center;font-weight:600">${done===list.length?'Semua target hari ini selesai. Hebat!':n?n+' hari berturut-turut bergerak. Lanjutkan!':'Mulai dari satu olahraga dulu.'}</p><h2>Target hari ini</h2>`+
+  list.map(s=>{
+    const v=val(s.id),full=v>=s.target,running=timer&&timer.id===s.id;
+    const canTime=TIMED[s.unit];
+    return `<section class="card ${full?'done':''}">
+    <div class="row between"><h3 class="grow">${esc(s.name)}</h3>${full?'<span class="badge">✓ Tercapai</span>':''}</div>
+    <p><span class="num">${fmt(v)}</span> / ${fmt(s.target)} ${esc(s.unit)}</p>
+    <div class="bar"><i style="width:${Math.min(100,v/s.target*100)}%"></i></div>
+    <div class="row">
+      <button class="primary grow" data-add="${esc(s.id)}" data-n="${s.step}">+ ${fmt(s.step)} ${esc(s.unit)}</button>
+      <button data-add="${esc(s.id)}" data-n="${-s.step}" aria-label="Kurangi ${esc(s.name)}" ${v?'':'disabled'}>− ${fmt(s.step)}</button>
+    </div>
+    <form class="row" data-form="${esc(s.id)}" style="margin-top:8px;flex-wrap:nowrap">
+      <input id="in-${esc(s.id)}" type="number" step="any" min="0" inputmode="decimal" placeholder="Jumlah lain (${esc(s.unit)})" aria-label="Jumlah ${esc(s.name)}">
+      <button>Catat</button></form>
+    ${running?`<div class="clock" id="clock">${mmss(elapsed())}</div><div class="row">
+      <button class="primary grow" data-stop>${canTime?'Selesai & catat':'Selesai'}</button><button data-cancel>Batal</button></div>`
+    :`<button data-start="${esc(s.id)}" style="width:100%;margin-top:8px" ${timer?'disabled':''}>▶ Mulai stopwatch</button>`}
+    ${s.tip?`<details><summary>Cara aman</summary><p class="mute">${esc(s.tip)}</p></details>`:''}
+    </section>`}).join('')+
+  '<p class="mute">Mulai ringan dan minum cukup air. Berhenti bila nyeri dada, pusing, atau sesak. Jika punya penyakit tertentu, tanyakan dulu ke dokter.</p>';
+}
+function viewSports(){
+  return '<h2>Pilih olahraga dan atur target</h2><p class="mute" style="margin-bottom:10px">Centang olahraga yang ingin muncul di Hari Ini. Perubahan tersimpan otomatis.</p>'+
+  state.sports.map(s=>`<section class="card">
+    <label class="row" style="min-height:44px;flex-wrap:nowrap"><input type="checkbox" id="on-${esc(s.id)}" data-on="${esc(s.id)}" ${s.on?'checked':''} style="width:24px;min-height:24px;flex:none"><h3 class="grow">${esc(s.name)}</h3></label>
+    <div class="row" style="flex-wrap:nowrap">
+      <label class="field grow">Target (${esc(s.unit)})<input id="t-${esc(s.id)}" data-set="target" data-id="${esc(s.id)}" type="number" min="0" step="any" value="${s.target}"></label>
+      <label class="field grow">Sekali tekan +<input id="s-${esc(s.id)}" data-set="step" data-id="${esc(s.id)}" type="number" min="0" step="any" value="${s.step}"></label></div>
+    ${s.custom?`<button data-del="${esc(s.id)}" style="margin-top:10px">${confirmDel===s.id?'Tekan lagi untuk menghapus':'Hapus olahraga ini'}</button>`:''}
+  </section>`).join('')+
+  `<h2>Tambah olahraga sendiri</h2><form class="card" id="new">
+    <label class="field">Nama<input id="nn" required maxlength="30" placeholder="Contoh: Badminton"></label>
+    <label class="field">Satuan<select id="nu"><option>menit</option><option>detik</option><option>kali</option><option>km</option><option>meter</option><option>langkah</option><option>set</option></select></label>
+    <label class="field">Target harian<input id="nt" type="number" required min="0.01" step="any" placeholder="30"></label>
+    <button class="primary" style="width:100%;margin-top:12px">Tambahkan olahraga</button></form>`;
+}
+function viewHistory(){
+  const week=[6,5,4,3,2,1,0].map(i=>({d:ago(i),...score(dkey(ago(i)))}));
+  const keys=Object.keys(state.days).sort().reverse().filter(k=>Object.values(state.days[k].v).some(v=>v>0)).slice(0,30);
+  return `<h2>7 hari terakhir</h2><div class="card"><div class="week">${week.map(w=>`<div><div class="col" title="${Math.round(w.pct*100)}%"><i class="${w.pct>=1?'full':''}" style="height:${w.pct*100}%"></i></div><small>${w.d.toLocaleDateString('id-ID',{weekday:'short'})}</small><small>${Math.round(w.pct*100)}%</small></div>`).join('')}</div></div>
+  <p><span class="num">${streak()}</span> hari berturut-turut dengan minimal satu target tercapai</p><h2>Catatan</h2>`+
+  (keys.length?keys.map(k=>`<div class="card"><h3>${new Date(k+'T12:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</h3>${Object.entries(state.days[k].v).filter(e=>e[1]>0).map(([id,v])=>{const s=state.sports.find(x=>x.id===id);return `<p>${esc(s?s.name:'Olahraga dihapus')}: <b>${fmt(v)}</b> ${esc(s?s.unit:'')}${v>=state.days[k].t[id]?' <span class="badge">✓</span>':''}</p>`}).join('')}</div>`).join('')
+  :'<div class="card">Belum ada catatan. Catat olahraga pertama Anda di menu Hari Ini.</div>');
+}
+function render(){
+  $('#date').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('#main').innerHTML=tab==='today'?viewToday():tab==='sports'?viewSports():viewHistory();
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){tab=d.tab;confirmDel=null;render();scrollTo(0,0)}
+  else if(d.add)add(d.add,+d.n);
+  else if(d.start)setTimer({id:d.start,start:Date.now()});
+  else if(b.hasAttribute('data-cancel'))setTimer(null);
+  else if(b.hasAttribute('data-stop')){
+    const s=state.sports.find(x=>x.id===timer.id),sec=elapsed(),id=timer.id;
+    setTimer(null);
+    if(s&&TIMED[s.unit])add(id,Math.round(sec/TIMED[s.unit]*100)/100);
+    else if(s){$('#sync').textContent='Waktu '+s.name+': '+mmss(sec)+'. Isi jumlah yang Anda capai, lalu tekan Catat.';const i=document.getElementById('in-'+id);if(i){i.placeholder='Waktu '+mmss(sec)+' · isi '+s.unit;i.focus()}}
+  }
+  else if(d.del){
+    if(confirmDel!==d.del){confirmDel=d.del;render();return}
+    state.sports=state.sports.filter(s=>s.id!==d.del);
+    Object.values(state.days).forEach(day=>{delete day.t[d.del];delete day.v[d.del]});
+    if(timer&&timer.id===d.del)setTimer(null);
+    confirmDel=null;save();render();
+  }
+});
+document.addEventListener('change',e=>{
+  const d=e.target.dataset,id=d.on||d.id;if(!id)return;
+  const s=state.sports.find(x=>x.id===id);
+  if(d.on)s.on=e.target.checked;
+  else{const n=+e.target.value;if(!(n>0)){e.target.value=s[d.set];return}s[d.set]=n}
+  const day=state.days[dkey()];
+  if(day){if(s.on||day.v[id]>0)day.t[id]=s.target;else delete day.t[id]}
+  save();
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.dataset.form){const n=+f.querySelector('input').value;if(n>0)add(f.dataset.form,n)}
+  else if(f.id==='new'){
+    const name=$('#nn').value.trim(),target=+$('#nt').value,unit=$('#nu').value;
+    if(!name||!(target>0))return;
+    const step={menit:5,detik:10,kali:5,km:0.5,meter:50,langkah:500,set:1}[unit];
+    state.sports.push({id:'c'+Date.now(),name,unit,target,step,on:true,custom:true});
+    save();tab='today';render();
+  }
+});
+setInterval(()=>{const c=$('#clock');if(c)c.textContent=mmss(elapsed())},500);
+let shown=dkey();
+setInterval(()=>{if(dkey()!==shown){shown=dkey();render()}},30000);
+render();connect();
+</script>
+
+</body></html>
